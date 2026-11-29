@@ -1,0 +1,36 @@
+{
+ "voice": "elevenlabs-Will",
+ "duration": 30.996,
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Your job ad says competitive salary. You know what that means? Nothing.",
+   "start": 0.5,
+   "end": 5.626
+  },
+  {
+   "key": "joke",
+   "text": "It means they'll pay you whatever you don't ask for.",
+   "start": 6.526,
+   "end": 8.868
+  },
+  {
+   "key": "range",
+   "text": "On Upfolk, the pay is on the card before you apply. A range. Real numbers. The top is never more than three times the bottom.",
+   "start": 9.768,
+   "end": 16.941
+  },
+  {
+   "key": "people",
+   "text": "And the people hiring are the people you'll actually work with. Founders. Small teams. Someone whose name you'll remember.",
+   "start": 17.941,
+   "end": 24.671
+  },
+  {
+   "key": "cta",
+   "text": "Upfolk. Good people and small businesses find each other. upfolk dot app.",
+   "start": 25.671,
+   "end": 30.996
+  }
+ ]
+}

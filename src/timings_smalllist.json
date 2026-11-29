@@ -1,0 +1,36 @@
+{
+ "voice": "elevenlabs-Liam",
+ "duration": 29.33,
+ "lines": [
+  {
+   "key": "big",
+   "text": "Big network. Five thousand connections. Zero people you'd actually call.",
+   "start": 0.5,
+   "end": 4.417
+  },
+  {
+   "key": "small",
+   "text": "Small network. Forty people who do things. And all of them have your number.",
+   "start": 5.117,
+   "end": 9.55
+  },
+  {
+   "key": "what",
+   "text": "Upfolk is the small list. Founders, freelancers, job seekers, small businesses. Real names, real work, pay on the job.",
+   "start": 10.35,
+   "end": 18.462
+  },
+  {
+   "key": "types",
+   "text": "Ask. Offer. Hire. Launch. Win. That's it. No thought leadership.",
+   "start": 19.362,
+   "end": 24.582
+  },
+  {
+   "key": "cta",
+   "text": "Upfolk. Good people find each other. upfolk dot app.",
+   "start": 25.382,
+   "end": 29.33
+  }
+ ]
+}

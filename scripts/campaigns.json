@@ -1,0 +1,44 @@
+{
+  "competitive": {
+    "voice": "bIHbv24MWmeRgasZH58o",
+    "name": "Will",
+    "speed": 1.0,
+    "bpm": 112,
+    "mood": "dry",
+    "lines": [
+      { "key": "hook", "text": "Your job ad says competitive salary. You know what that means? Nothing.", "gap": 0.9 },
+      { "key": "joke", "text": "It means they'll pay you whatever you don't ask for.", "gap": 0.9 },
+      { "key": "range", "text": "On Upfolk, the pay is on the card before you apply. A range. Real numbers. The top is never more than three times the bottom.", "gap": 1.0 },
+      { "key": "people", "text": "And the people hiring are the people you'll actually work with. Founders. Small teams. Someone whose name you'll remember.", "gap": 1.0 },
+      { "key": "cta", "text": "Upfolk. Good people and small businesses find each other. upfolk dot app.", "gap": 0.0 }
+    ]
+  },
+  "ninepm": {
+    "voice": "JBFqnCBsd6RMkjVDRZzb",
+    "name": "George",
+    "speed": 0.94,
+    "bpm": 88,
+    "mood": "warm",
+    "lines": [
+      { "key": "night", "text": "It's nine at night. You're still quoting a job you should have priced on Monday.", "gap": 1.0 },
+      { "key": "why", "text": "You didn't start your own thing to spend evenings doing admin and chasing invoices.", "gap": 1.1 },
+      { "key": "find", "text": "Upfolk is where small businesses and good people find each other. Someone to hire. Someone to help. Someone who gets it.", "gap": 1.0 },
+      { "key": "feed", "text": "A feed of actual work. Jobs with the pay on the front. Profiles with one honest line instead of a job title.", "gap": 1.0 },
+      { "key": "close", "text": "Close the laptop. Upfolk. upfolk dot app.", "gap": 0.0 }
+    ]
+  },
+  "smalllist": {
+    "voice": "TX3LPaxmHKxFdv7VOQHJ",
+    "name": "Liam",
+    "speed": 1.05,
+    "bpm": 126,
+    "mood": "punchy",
+    "lines": [
+      { "key": "big", "text": "Big network. Five thousand connections. Zero people you'd actually call.", "gap": 0.7 },
+      { "key": "small", "text": "Small network. Forty people who do things. And all of them have your number.", "gap": 0.8 },
+      { "key": "what", "text": "Upfolk is the small list. Founders, freelancers, job seekers, small businesses. Real names, real work, pay on the job.", "gap": 0.9 },
+      { "key": "types", "text": "Ask. Offer. Hire. Launch. Win. That's it. No thought leadership.", "gap": 0.8 },
+      { "key": "cta", "text": "Upfolk. Good people find each other. upfolk dot app.", "gap": 0.0 }
+    ]
+  }
+}

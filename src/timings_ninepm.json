@@ -1,0 +1,36 @@
+{
+ "voice": "elevenlabs-George",
+ "duration": 30.526,
+ "lines": [
+  {
+   "key": "night",
+   "text": "It's nine at night. You're still quoting a job you should have priced on Monday.",
+   "start": 0.5,
+   "end": 4.451
+  },
+  {
+   "key": "why",
+   "text": "You didn't start your own thing to spend evenings doing admin and chasing invoices.",
+   "start": 5.451,
+   "end": 9.857
+  },
+  {
+   "key": "find",
+   "text": "Upfolk is where small businesses and good people find each other. Someone to hire. Someone to help. Someone who gets it.",
+   "start": 10.957,
+   "end": 18.53
+  },
+  {
+   "key": "feed",
+   "text": "A feed of actual work. Jobs with the pay on the front. Profiles with one honest line instead of a job title.",
+   "start": 19.53,
+   "end": 25.965
+  },
+  {
+   "key": "close",
+   "text": "Close the laptop. Upfolk. upfolk dot app.",
+   "start": 26.965,
+   "end": 30.526
+  }
+ ]
+}
