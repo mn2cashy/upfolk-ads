@@ -1,14 +1,18 @@
-// COMP=<CompositionId> node scripts/stills.mjs out/_working/sheet 30 120 450 ...   (frames; SCALE=0.4 default)
+// usage: node scripts/stills.mjs <CompId> <scale> <sec,sec,...>   -> out/_working/stills/<CompId>_<sec>.png
 import {bundle} from '@remotion/bundler';
-import {renderStill, selectComposition, openBrowser} from '@remotion/renderer';
-import path from 'path';
-const [dir, ...frames] = process.argv.slice(2);
-const serveUrl = await bundle({entryPoint: path.resolve('src/index.ts')});
-const browser = await openBrowser('chrome', {chromiumOptions: {gl: 'angle'}});
-const composition = await selectComposition({serveUrl, id: process.env.COMP, puppeteerInstance: browser, chromiumOptions: {gl: 'angle'}});
-for (const f of frames) {
-  const t = Date.now();
-  await renderStill({serveUrl, composition, frame: Number(f), output: `${dir}/f${String(f).padStart(5, '0')}.png`, scale: Number(process.env.SCALE || 0.4), puppeteerInstance: browser, chromiumOptions: {gl: 'angle'}, timeoutInMilliseconds: 120000});
-  console.log(f, Date.now() - t, 'ms');
+import {renderStill, selectComposition} from '@remotion/renderer';
+import path from 'node:path';
+import fs from 'node:fs';
+
+const [id, scaleArg, secs] = process.argv.slice(2);
+const scale = parseFloat(scaleArg || '0.5');
+const entry = path.resolve('src/index.ts');
+const outDir = path.resolve('out/_working/stills');
+fs.mkdirSync(outDir, {recursive: true});
+const serveUrl = await bundle({entryPoint: entry, publicDir: path.resolve('public')});
+const comp = await selectComposition({serveUrl, id});
+for (const s of secs.split(',')) {
+  const frame = Math.min(comp.durationInFrames - 1, Math.round(parseFloat(s) * comp.fps));
+  await renderStill({composition: comp, serveUrl, output: path.join(outDir, `${id}_${s}.png`), frame, scale});
+  console.log('still', id, s);
 }
-await browser.close({silent: true});
