@@ -1,7 +1,10 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Easing, interpolate, interpolateColors, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { C, FONT } from './theme';
-import { Avatar, Wordmark, UMark, DemoTag, Tag, ease, usePop } from './ui';
+import { Avatar, Wordmark, UMark, DemoTag, Tag, clamp, ease } from './ui';
+
+const pop = (t: number, from: number, dur = 0.5) =>
+  interpolate(t, [from, from + dur], [0, 1], { ...clamp, easing: Easing.out(Easing.back(1.3)) });
 
 const rise = (t: number, from: number, y = 24) => ({
   opacity: ease(t, from), transform: `translateY(${(1 - ease(t, from)) * y}px)`,
@@ -25,8 +28,8 @@ const bg = (t: number) =>
 const ProofBeat: React.FC<{
   t: number; from: number; head: string; sub?: string; children: React.ReactNode; accent?: string;
 }> = ({ t, from, head, sub, children, accent = C.clay }) => {
-  const p = usePop(t, from, { damping: 14, stiffness: 180, mass: 0.6 });
-  const subP = usePop(t, from + 0.6, { damping: 16, stiffness: 150, mass: 0.7 });
+  const p = pop(t, from, 0.5);
+  const subP = pop(t, from + 0.6, 0.5);
   return (
     <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', padding: '0 120px', gap: 80 }}>
       <div style={{ flex: 1 }}>
@@ -51,7 +54,7 @@ export const FlagshipAd: React.FC<{ format?: 'land' | 'port' }> = ({ format = 'l
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const portrait = format === 'port';
-  const p = (from: number, dur = 0.5) => usePop(t, from, { damping: 14, stiffness: 180, mass: 0.6 });
+  const p = (from: number, dur = 0.5) => pop(t, from, 0.5);
 
   return (
     <AbsoluteFill style={{ background: bg(t), fontFamily: FONT, color: '#fff', overflow: 'hidden' }}>
@@ -109,14 +112,14 @@ export const FlagshipAd: React.FC<{ format?: 'land' | 'port' }> = ({ format = 'l
       {/* ---- Turn (9-16s) ---- */}
       {t >= turn && t < proof && (
         <div style={{ position: 'absolute', inset: 0, background: C.paper, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: portrait ? 28 : 24 }}>
-          <div style={{ transform: `scale(${usePop(t, turn)})` }}>
+          <div style={{ transform: `scale(${pop(t, turn)})` }}>
             <Avatar seed={PEOPLE.ada.seed} size={portrait ? 200 : 240} ring={C.paper} />
           </div>
           <div style={{ fontSize: portrait ? 34 : 48, fontWeight: 650, letterSpacing: '-0.03em', marginTop: 8, ...rise(t, turn + 0.5) }}>
             Ada Mensah
           </div>
           <div style={{ fontSize: portrait ? 18 : 22, color: C.muted, ...rise(t, turn + 0.7) }}>Founder · Northlight Studio, Bristol</div>
-          <div style={{ marginTop: portrait ? 30 : 40, transform: `scale(${usePop(t, turn + 1.2)})` }}>
+          <div style={{ marginTop: portrait ? 30 : 40, transform: `scale(${pop(t, turn + 1.2)})` }}>
             <Wordmark h={portrait ? 120 : 150} />
           </div>
           <div style={{ fontSize: portrait ? 36 : 52, fontWeight: 500, letterSpacing: '-0.035em', textAlign: 'center', padding: '0 80px', marginTop: portrait ? 24 : 30, ...rise(t, turn + 2.0) }}>
@@ -240,7 +243,7 @@ export const FlagshipAd: React.FC<{ format?: 'land' | 'port' }> = ({ format = 'l
       {/* ---- CTA (40-47s) ---- */}
       {t >= cta && (
         <div style={{ position: 'absolute', inset: 0, background: C.paper, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: portrait ? 28 : 24 }}>
-          <div style={{ transform: `scale(${usePop(t, cta)})` }}><Wordmark h={portrait ? 160 : 200} /></div>
+          <div style={{ transform: `scale(${pop(t, cta)})` }}><Wordmark h={portrait ? 160 : 200} /></div>
           <div style={{ fontSize: portrait ? 40 : 52, fontWeight: 500, letterSpacing: '-0.035em', textAlign: 'center', padding: '0 80px', ...rise(t, cta + 0.8) }}>
             Good people and small businesses find each other.
           </div>

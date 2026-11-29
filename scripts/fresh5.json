@@ -1,0 +1,62 @@
+{
+  "groupchat": {
+    "voice": "bm_george", "speed": 0.98,
+    "lines": [
+      {"key":"hook","text":"You don't need another stage to perform on. You need a room where someone answers.","gap":0.9},
+      {"key":"work","text":"Work is a team sport. Your network shouldn't be a broadcast.","gap":0.9},
+      {"key":"ask","text":"Ask a question. Three people who've actually done it answer, in minutes.","gap":0.9},
+      {"key":"types","text":"Offer a skill. Hire someone good. Launch the thing. Share the win.","gap":0.9},
+      {"key":"detail","text":"Six digit sign in, no password. Pay on the job card before you apply.","gap":0.9},
+      {"key":"proof","text":"No thought leadership. Just the work, and the people who can help with it.","gap":1.0},
+      {"key":"cta","text":"Upfolk. Good people and small businesses find each other. upfolk.app. Join the early testers.","gap":0.0}
+    ]
+  },
+  "receipts": {
+    "voice": "bm_george", "speed": 0.98,
+    "lines": [
+      {"key":"hook","text":"Your profile should show what you can do, not just where you've been.","gap":0.9},
+      {"key":"made","text":"I made a thing. Here's the thing. Here's who it helped.","gap":0.9},
+      {"key":"roles","text":"Founder, freelancer, job seeker. Pick the one that's true today.","gap":0.9},
+      {"key":"profile","text":"One line about what you do, then the evidence underneath it. The launch, the win, the offer.","gap":0.9},
+      {"key":"types","text":"Ask. Offer. Hiring. Launch. Win. Five ways to show the work instead of describing it.","gap":0.9},
+      {"key":"job","text":"And when you hire, the pay is on the card. A real range, not a wink.","gap":0.9},
+      {"key":"cta","text":"Anybody can write a headline. Upfolk. Show the work, find your people. upfolk.app. Join the early testers.","gap":0.0}
+    ]
+  },
+  "under50": {
+    "voice": "bm_george", "speed": 0.98,
+    "lines": [
+      {"key":"hook","text":"Most networks are built for giants. This one is built for teams of fewer than fifty.","gap":0.9},
+      {"key":"who","text":"Founders, freelancers, people looking for a good team. That's the whole member list.","gap":0.9},
+      {"key":"matters","text":"Small enough that a good introduction still matters. Big enough to find the right person.","gap":0.9},
+      {"key":"signup","text":"Email, six digits, no password. Pick your character and you're in.","gap":0.9},
+      {"key":"jobs","text":"Every job shows the pay. A real range on the post, and the top can't be more than three times the bottom.","gap":0.9},
+      {"key":"feed","text":"Ask, offer, hiring, launch, win. Work in the feed, not thought leadership.","gap":1.0},
+      {"key":"cta","text":"Upfolk. Built for small teams. Join the early testers at upfolk.app.","gap":0.0}
+    ]
+  },
+  "private": {
+    "voice": "bm_george", "speed": 0.98,
+    "lines": [
+      {"key":"hook","text":"Your salary is nobody's business. Your market value is.","gap":0.9},
+      {"key":"bands","text":"Pay insights on Upfolk are anonymous bands. Never a name, never a number attached to a person.","gap":0.9},
+      {"key":"groups","text":"No individual salaries. No small groups. Nobody singled out. Groups under ten aren't shown.","gap":0.9},
+      {"key":"rules","text":"Rules built into the product, not promises on a slide.","gap":0.9},
+      {"key":"import","text":"Bring your profile in one file. Read in your browser, right here.","gap":0.9},
+      {"key":"connections","text":"Your connections are other people's details. We count them, we leave them in your file.","gap":1.0},
+      {"key":"cta","text":"Upfolk. Private by design. Good people and small businesses find each other. upfolk.app. Join the early testers.","gap":0.0}
+    ]
+  },
+  "onefile": {
+    "voice": "bm_george", "speed": 0.98,
+    "lines": [
+      {"key":"hook","text":"Your data is yours. Taking it with you should take one file.","gap":0.9},
+      {"key":"drop","text":"Download the archive. Drop it here. Your browser opens it on this device.","gap":0.9},
+      {"key":"no_upload","text":"No upload to us until you decide to create an account.","gap":0.9},
+      {"key":"fields","text":"Name, headline, experience, education, skills. Drafted into a profile in front of you.","gap":0.9},
+      {"key":"leftout","text":"Address, birth date, phone numbers, messages. Left out on purpose.","gap":0.9},
+      {"key":"connections","text":"Connections counted, not copied. They belong to other people, so they stay in your file.","gap":0.9},
+      {"key":"cta","text":"One file in. Your profile back. Nothing else taken. Upfolk. Good people and small businesses find each other. upfolk.app. Join the early testers.","gap":0.0}
+    ]
+  }
+}
