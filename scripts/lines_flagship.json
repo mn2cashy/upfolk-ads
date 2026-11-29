@@ -1,0 +1,29 @@
+{
+  "lines": [
+    {
+      "key": "hook",
+      "text": "Name one person in your network you'd actually call.",
+      "gap": 0.8
+    },
+    {
+      "key": "problem",
+      "text": "Job titles. Humblebrags. People who reply blessed.",
+      "gap": 0.9
+    },
+    {
+      "key": "turn",
+      "text": "Upfolk is different. A network for people who actually make things, and the small businesses worth finding.",
+      "gap": 1.0
+    },
+    {
+      "key": "proof",
+      "text": "Email. Six digits. No password. Pick a character. One line about what you do. Jobs show the pay. A real range, top no more than three times the bottom. The feed is work, not thought leadership. Ask. Offer. Hire. Launch. Win. Bring your profile over. We count your connections. We never take them.",
+      "gap": 1.0
+    },
+    {
+      "key": "cta",
+      "text": "Upfolk. Good people and small businesses find each other. Join the early testers at upfolk dot app.",
+      "gap": 0.0
+    }
+  ]
+}

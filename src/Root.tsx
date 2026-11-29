@@ -3,6 +3,7 @@ import { Composition } from 'remotion';
 import { loadFont as loadGeist } from '@remotion/google-fonts/Geist';
 import { loadFont as loadPacifico } from '@remotion/google-fonts/Pacifico';
 import { UpfolkAd, TOTAL } from './UpfolkAd';
+import { FlagshipAd, FLAGSHIP_TOTAL } from './flagship';
 import { CampaignAd, type CampaignKey } from './CampaignAd';
 import tComp from './timings_competitive.json';
 import tNine from './timings_ninepm.json';
@@ -37,5 +38,7 @@ export const RemotionRoot: React.FC = () => (
     {campaign('NinePMPort', 'ninepm', 'port', tNine)}
     {campaign('SmallListLand', 'smalllist', 'land', tSmall)}
     {campaign('SmallListPort', 'smalllist', 'port', tSmall)}
+    <Composition id="FlagshipLand" component={FlagshipAd} durationInFrames={FLAGSHIP_TOTAL * 30} fps={30} width={1920} height={1080} defaultProps={{ format: 'land' as const }} />
+    <Composition id="FlagshipPort" component={FlagshipAd} durationInFrames={FLAGSHIP_TOTAL * 30} fps={30} width={1080} height={1920} defaultProps={{ format: 'port' as const }} />
   </>
 );
