@@ -37,7 +37,7 @@ const ProofBeat: React.FC<{
           {head}
         </div>
         {sub && (
-          <div style={{ fontSize: 26, color: C.muted, marginTop: 20, lineHeight: 1.4, opacity: subP, transform: `translateY(${(1 - subP) * 20}px)` }}>
+          <div style={{ fontSize: 26, color: '#3a3a37', marginTop: 20, lineHeight: 1.4, opacity: subP, transform: `translateY(${(1 - subP) * 20}px)` }}>
             {sub}
           </div>
         )}
@@ -65,17 +65,18 @@ export const FlagshipAd: React.FC<{ format?: 'land' | 'port' }> = ({ format = 'l
         <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
           <div style={{
             fontSize: portrait ? 180 : 300, fontWeight: 700, letterSpacing: '-0.08em', lineHeight: 0.9,
-            color: '#fff', opacity: interpolate(t, [0, 0.4], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+            color: '#fff',
+            opacity: interpolate(t, [0, 0.4], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) * interpolate(t, [2.6, 3.3], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
             transform: `scale(${interpolate(t, [2.8, 3.5], [1, 1.05], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })})`,
           }}>
             5,000
           </div>
-          <div style={{ fontSize: portrait ? 36 : 56, fontWeight: 500, color: '#b8b2a8', marginTop: 12, opacity: interpolate(t, [0.6, 1.0], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }}>
+          <div style={{ fontSize: portrait ? 36 : 56, fontWeight: 500, color: '#b8b2a8', marginTop: 12, opacity: interpolate(t, [0.6, 1.0], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) * interpolate(t, [2.6, 3.3], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) }}>
             connections
           </div>
           <div style={{
             fontSize: portrait ? 56 : 88, fontWeight: 650, color: C.clay, marginTop: portrait ? 60 : 80,
-            opacity: interpolate(t, [1.8, 2.4], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+            opacity: interpolate(t, [1.8, 2.4], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }) * interpolate(t, [2.6, 3.3], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
             transform: `translateY(${interpolate(t, [1.8, 2.4], [30, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.back(1.5)) })}px)`,
           }}>
             Name one.

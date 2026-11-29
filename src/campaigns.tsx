@@ -159,7 +159,7 @@ export const NinePMAd: React.FC<{ t: number; portrait: boolean }> = ({ t, portra
               boxShadow: `0 0 120px rgba(233,171,99,${0.16 + 0.05 * Math.sin(t * 2)})`,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
-              <div style={{ width: '78%', height: '72%', borderRadius: 8, background: '#0f0d0b', border: '1px solid #3a2e24', display: 'grid', placeItems: 'center', color: '#6d5846', fontSize: portrait ? 22 : 18, textAlign: 'center', padding: 30 }}>
+              <div style={{ width: '78%', height: '72%', borderRadius: 8, background: '#0f0d0b', border: '1px solid #3a2e24', display: 'grid', placeItems: 'center', color: '#a89078', fontSize: portrait ? 22 : 18, textAlign: 'center', padding: 30 }}>
                 invoice_04.pdf<br />due friday<br />still unsigned
               </div>
             </div>
