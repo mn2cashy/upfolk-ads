@@ -1,7 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Easing, interpolate, interpolateColors, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { C, FONT } from './theme';
-import { Avatar, Wordmark, UMark, DemoTag, ease, usePop } from './ui';
+import { Avatar, Wordmark, UMark, DemoTag, Tag, ease, usePop } from './ui';
 
 const rise = (t: number, from: number, y = 24) => ({
   opacity: ease(t, from), transform: `translateY(${(1 - ease(t, from)) * y}px)`,
