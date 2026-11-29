@@ -5,6 +5,7 @@ import { loadFont as loadPacifico } from '@remotion/google-fonts/Pacifico';
 import { UpfolkAd, TOTAL } from './UpfolkAd';
 import { FlagshipAd, FLAGSHIP_TOTAL } from './flagship';
 import { CampaignAd, type CampaignKey } from './CampaignAd';
+import { Fresh5Ad, freshDuration, type FreshKey } from './Fresh5Ad';
 import tComp from './timings_competitive.json';
 import tNine from './timings_ninepm.json';
 import tSmall from './timings_smalllist.json';
@@ -40,5 +41,17 @@ export const RemotionRoot: React.FC = () => (
     {campaign('SmallListPort', 'smalllist', 'port', tSmall)}
     <Composition id="FlagshipLand" component={FlagshipAd} durationInFrames={FLAGSHIP_TOTAL * 30} fps={30} width={1920} height={1080} defaultProps={{ format: 'land' as const }} />
     <Composition id="FlagshipPort" component={FlagshipAd} durationInFrames={FLAGSHIP_TOTAL * 30} fps={30} width={1080} height={1920} defaultProps={{ format: 'port' as const }} />
+
+    {(['groupchat', 'receipts', 'under50', 'private', 'onefile'] as FreshKey[]).flatMap((k) => {
+      const name = k.charAt(0).toUpperCase() + k.slice(1);
+      return [
+        <Composition key={`${k}-land`} id={`Fresh${name}Land`} component={Fresh5Ad}
+          durationInFrames={freshDuration(k)} fps={30} width={1920} height={1080}
+          defaultProps={{ keyName: k, format: 'land' as const }} />,
+        <Composition key={`${k}-port`} id={`Fresh${name}Port`} component={Fresh5Ad}
+          durationInFrames={freshDuration(k)} fps={30} width={1080} height={1920}
+          defaultProps={{ keyName: k, format: 'port' as const }} />,
+      ];
+    })}
   </>
 );
