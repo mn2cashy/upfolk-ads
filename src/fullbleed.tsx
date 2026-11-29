@@ -130,10 +130,10 @@ export const Who: React.FC<{ t: number; portrait: boolean }> = ({ t, portrait })
 
 export const CTA: React.FC<{ t: number; portrait: boolean }> = ({ t, portrait }) => {
   const w = usePop(t, 0.0, { damping: 12, stiffness: 200, mass: 0.55 });
-  const tag = ease(t, 0.62, 0.55);
-  const btn = usePop(t, 3.35, { damping: 14, stiffness: 170, mass: 0.6 });
-  const chars = ease(t, 4.9, 0.8);
-  const lock = ease(t, 6.85, 0.55);
+  const tag = ease(t, 1.75, 0.55);
+  const btn = usePop(t, 4.55, { damping: 14, stiffness: 170, mass: 0.6 });
+  const chars = ease(t, 5.6, 0.8);
+  const lock = ease(t, 7.4, 0.55);
   const main = 1 - lock;
   return (
     <div style={{ position: 'absolute', inset: 0, background: C.paper, fontFamily: FONT, overflow: 'hidden' }}>

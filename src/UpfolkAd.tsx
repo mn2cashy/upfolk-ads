@@ -1,22 +1,22 @@
 import React from 'react';
 import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { C, FONT } from './theme';
-import { DemoTag, Wordmark, clamp, ease } from './ui';
+import { Avatar, DemoTag, Wordmark, clamp, ease } from './ui';
 import { OldNetwork, SignUp, JobsScreen, FeedScreen, ImportScreen } from './screens';
-import { Meet, Who, CTA } from './fullbleed';
+import { CTA } from './fullbleed';
+import { Intro } from './presenter';
 import timings from './timings.json';
 import wordsRaw from './words.json';
 
-export const TOTAL = 61;
+export const TOTAL = 59;
 
 const T = {
-  meet: 7.3,
-  who: 9.9,
-  signup: 13.6,
-  jobs: 23.6,
-  feed: 32.6,
-  import: 42.6,
-  cta: 52.4,
+  old: 11.4,
+  signup: 18.0,
+  jobs: 26.3,
+  feed: 32.3,
+  import: 41.5,
+  cta: 50.0,
 };
 
 /* ------------------------------------------------------------- captions */
@@ -58,28 +58,18 @@ const Captions: React.FC<{ t: number }> = ({ t }) => {
   if (t < 0.3 || t > T.cta - 0.05) return null;
   const p = ease(t, g.start - 0.12, 0.2);
   return (
-    <div
-      style={{
-        position: 'absolute', left: 70, right: 70, top: 1345, height: 300,
-        display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
-        fontFamily: FONT, fontSize: 48, lineHeight: 1.18, fontWeight: 600, letterSpacing: '-0.03em',
-        opacity: p, transform: `translateY(${(1 - p) * 12}px)`,
-      }}
-    >
+    <div style={{
+      position: 'absolute', left: 70, right: 70, top: 1345, height: 300,
+      display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center',
+      fontFamily: FONT, fontSize: 48, lineHeight: 1.18, fontWeight: 600, letterSpacing: '-0.03em',
+      opacity: p, transform: `translateY(${(1 - p) * 12}px)`,
+    }}>
       <div>
         {g.words.map((w, i) => {
           const spoken = t >= w.s;
           const current = spoken && (i === g.words.length - 1 || t < g.words[i + 1].s);
           return (
-            <span
-              key={`${w.w}-${i}`}
-              style={{
-                color: current ? C.clay : C.ink,
-                opacity: spoken ? 1 : 0.3,
-                display: 'inline-block',
-                margin: '0 7px',
-              }}
-            >
+            <span key={`${w.w}-${i}`} style={{ color: current ? C.clay : C.ink, opacity: spoken ? 1 : 0.3, display: 'inline-block', margin: '0 7px' }}>
               {w.w}
             </span>
           );
@@ -97,25 +87,25 @@ const Copy: React.FC<{
   const p = ease(t, 0.03, 0.45);
   return (
     <div style={{
-      position: 'absolute',
-      left: portrait ? 72 : 96,
-      top: portrait ? 186 : 120,
-      width: portrait ? 936 : 630,
-      height: portrait ? 380 : 840,
+      position: 'absolute', left: portrait ? 72 : 96, top: portrait ? 186 : 120,
+      width: portrait ? 936 : 630, height: portrait ? 380 : 840,
       display: 'flex', flexDirection: 'column', justifyContent: portrait ? 'flex-start' : 'center',
       opacity: p, transform: `translateY(${(1 - p) * 20}px)`,
     }}>
-      <div style={{ fontSize: 14, fontWeight: 600, color: C.clay, letterSpacing: '0.18em', textTransform: 'uppercase' }}>{kicker}</div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 13 }}>
+        <Avatar seed="ada-mensah" size={portrait ? 62 : 58} ring={C.clay} />
+        <div style={{ fontSize: 14, fontWeight: 600, color: C.clay, letterSpacing: '0.16em', textTransform: 'uppercase' }}>{kicker}</div>
+      </div>
       <div style={{ fontSize: portrait ? 56 : 66, fontWeight: 600, letterSpacing: '-0.045em', lineHeight: 1.01, marginTop: 18 }}>{head}</div>
-      <div style={{ fontSize: portrait ? 21 : 21, color: C.muted, lineHeight: 1.5, marginTop: 22, maxWidth: portrait ? 860 : 540 }}>{sub}</div>
+      <div style={{ fontSize: 21, color: C.muted, lineHeight: 1.5, marginTop: 22, maxWidth: portrait ? 860 : 540 }}>{sub}</div>
     </div>
   );
 };
 
-const HookCopy: React.FC<{ t: number; portrait: boolean }> = ({ t, portrait }) => {
-  const p = ease(t, 0.1, 0.5);
-  const items: [string, number][] = [['Job titles.', 2.8], ['Humblebrags.', 3.7], ['Blessed.', 5.58]];
-  const turn = ease(t, 6.7, 0.45);
+const OldCopy: React.FC<{ t: number; portrait: boolean }> = ({ t, portrait }) => {
+  const p = ease(t, 0.05, 0.5);
+  const turn = ease(t, 3.9, 0.5);
+  const items: [string, number][] = [['Job titles.', 1.95], ['Humblebrags.', 2.85], ['Salary: competitive', 4.1]];
   return (
     <div style={{
       position: 'absolute', left: portrait ? 72 : 96, top: portrait ? 186 : 120,
@@ -123,30 +113,31 @@ const HookCopy: React.FC<{ t: number; portrait: boolean }> = ({ t, portrait }) =
       display: 'flex', flexDirection: 'column', justifyContent: portrait ? 'flex-start' : 'center',
       opacity: p, transform: `translateY(${(1 - p) * 18}px)`,
     }}>
-      <div style={{ fontSize: 14, fontWeight: 600, color: '#8a8a84', letterSpacing: '0.18em', textTransform: 'uppercase' }}>The other place</div>
-      <div style={{ fontSize: portrait ? 56 : 66, fontWeight: 600, letterSpacing: '-0.045em', lineHeight: 1.01, marginTop: 18, color: '#2c2c29' }}>
-        Built for corporations.
+      <div style={{ display: 'flex', alignItems: 'center', gap: 13 }}>
+        <Avatar seed="ada-mensah" size={portrait ? 62 : 58} ring={C.gMuted} />
+        <div style={{ fontSize: 14, fontWeight: 600, color: '#8a8a84', letterSpacing: '0.16em', textTransform: 'uppercase' }}>The other place</div>
       </div>
-      <div style={{ fontSize: portrait ? 28 : 28, fontWeight: 500, color: '#4a4a46', marginTop: 22, letterSpacing: '-0.02em', lineHeight: 1.35 }}>
+      <div style={{ fontSize: portrait ? 56 : 66, fontWeight: 600, letterSpacing: '-0.045em', lineHeight: 1.01, marginTop: 18, color: '#2c2c29' }}>
+        Nobody there knows what you can do.
+      </div>
+      <div style={{ fontSize: portrait ? 24 : 24, fontWeight: 500, color: '#4a4a46', marginTop: 20, lineHeight: 1.4 }}>
         {items.map(([label, cue]) => {
           const on = ease(t, cue, 0.35);
           return (
-            <span key={label} style={{ marginRight: 10, background: `rgba(20,19,16,${0.09 * on})`, borderRadius: 6, padding: '1px 4px', boxDecorationBreak: 'clone' }}>
+            <span key={label} style={{ marginRight: 9, background: `rgba(20,19,16,${0.09 * on})`, borderRadius: 6, padding: '1px 4px', boxDecorationBreak: 'clone' }}>
               {label}
             </span>
           );
         })}
       </div>
-      <div style={{ fontSize: portrait ? 30 : 30, fontWeight: 600, color: C.clay, marginTop: 26, opacity: turn, transform: `translateY(${(1 - turn) * 10}px)` }}>
-        Yours shouldn't be.
+      <div style={{ fontSize: portrait ? 26 : 26, fontWeight: 600, color: C.clay, marginTop: 24, opacity: turn, transform: `translateY(${(1 - turn) * 10}px)` }}>
+        So we built one that does.
       </div>
     </div>
   );
 };
 
-const Browser: React.FC<{
-  t: number; url: string; cold: boolean; portrait: boolean; children: React.ReactNode;
-}> = ({ t, url, cold, portrait, children }) => {
+const Browser: React.FC<{ url: string; cold: boolean; portrait: boolean; children: React.ReactNode }> = ({ url, cold, portrait, children }) => {
   if (portrait) {
     return (
       <div style={{
@@ -165,9 +156,7 @@ const Browser: React.FC<{
       background: cold ? C.gSoft : '#fff',
     }}>
       <div style={{ height: 52, display: 'flex', alignItems: 'center', gap: 7, padding: '0 18px', borderBottom: `1px solid ${cold ? C.gLine : '#ece8e0'}`, background: cold ? C.gSoft : '#f7f4ee', position: 'relative' }}>
-        {[0, 1, 2].map((i) => (
-          <div key={i} style={{ width: 10, height: 10, borderRadius: '50%', background: cold ? '#c9c9c4' : '#ddd7cc' }} />
-        ))}
+        {[0, 1, 2].map((i) => <div key={i} style={{ width: 10, height: 10, borderRadius: '50%', background: cold ? '#c9c9c4' : '#ddd7cc' }} />)}
         <div style={{
           position: 'absolute', left: '50%', transform: 'translateX(-50%)', width: 400, height: 28, borderRadius: 8,
           background: cold ? '#e4e4e0' : '#fff', border: `1px solid ${cold ? C.gLine : '#eae5db'}`,
@@ -190,37 +179,30 @@ export const UpfolkAd: React.FC<{ format?: 'land' | 'port' }> = ({ format = 'lan
   const { fps } = useVideoConfig();
   const t = frame / fps;
   const portrait = format === 'port';
-  const cold = t < T.meet;
-
+  const cold = t >= T.old && t < T.signup;
   const bg = cold ? C.gBg : C.paper;
 
   let scene: React.ReactNode = null;
   let url = 'upfolk.app';
-  if (t < T.meet) {
-    scene = <OldNetwork t={t} />;
+  if (t >= T.old && t < T.signup) {
+    scene = <OldNetwork t={t - T.old} />;
     url = 'network.example';
-  } else if (t < T.who) {
-    scene = null;
-    url = 'upfolk.app';
-  } else if (t < T.signup) {
-    scene = null;
-  } else if (t < T.jobs) {
+  } else if (t >= T.signup && t < T.jobs) {
     scene = <SignUp t={t - T.signup} />;
     url = 'upfolk.app/join';
-  } else if (t < T.feed) {
+  } else if (t >= T.jobs && t < T.feed) {
     scene = <JobsScreen t={t - T.jobs} />;
     url = 'upfolk.app/jobs';
-  } else if (t < T.import) {
+  } else if (t >= T.feed && t < T.import) {
     scene = <FeedScreen t={t - T.feed} />;
     url = 'upfolk.app/feed';
-  } else if (t < T.cta) {
+  } else if (t >= T.import && t < T.cta) {
     scene = <ImportScreen t={t - T.import} />;
     url = 'upfolk.app/import';
   }
 
   const flash = (() => {
-    const cuts = [T.meet, T.who, T.signup, T.jobs, T.feed, T.import, T.cta];
-    for (const c of cuts) {
+    for (const c of [T.old, T.signup, T.jobs, T.feed, T.import, T.cta]) {
       const d = t - c;
       if (d > -0.05 && d < 0.26) {
         return d < 0 ? interpolate(d, [-0.05, 0], [0, 0.9], clamp) : interpolate(d, [0, 0.26], [0.9, 0], clamp);
@@ -232,87 +214,56 @@ export const UpfolkAd: React.FC<{ format?: 'land' | 'port' }> = ({ format = 'lan
   return (
     <AbsoluteFill style={{ background: bg, fontFamily: FONT, color: C.ink }}>
       <Audio src={staticFile('audio.wav')} />
-      {/* warm paper wash */}
-      {!cold && (
+      {!cold && !portrait && (t < T.old || t >= T.signup) && (
         <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(1200px 700px at 78% 40%, #f6f1e8 0%, rgba(251,250,248,0) 62%)' }} />
       )}
 
-      {/* app window / phone card */}
-      {scene && (t >= T.signup) && (
-        <Browser t={t} url={url} cold={false} portrait={portrait}>{scene}</Browser>
-      )}
-      {scene && t < T.meet && (
-        <Browser t={t} url={url} cold portrait={portrait}>{scene}</Browser>
-      )}
+      {t < T.old && <Intro t={t} portrait={portrait} />}
 
-      {/* copy */}
-      {t < T.meet && <HookCopy t={t} portrait={portrait} />}
+      {scene && <Browser url={url} cold={cold} portrait={portrait}>{scene}</Browser>}
+
+      {t >= T.old && t < T.signup && <OldCopy t={t - T.old} portrait={portrait} />}
       {t >= T.signup && t < T.jobs && (
-        <Copy
-          t={t - T.signup}
-          portrait={portrait}
-          kicker="Signing up"
-          head={<>Email. Six digits.<br />You're in.</>}
-          sub={<>No password. Pick a character, add one line about what you do. That's the whole sign-up.</>}
-        />
+        <Copy t={t - T.signup} portrait={portrait} kicker="We built one that does"
+          head={<>Email. Six digits.<br />Done.</>}
+          sub={<>No password. Pick a character, one line about what you do. That's the whole sign-up.</>} />
       )}
       {t >= T.jobs && t < T.feed && (
-        <Copy
-          t={t - T.jobs}
-          portrait={portrait}
-          kicker="Jobs"
+        <Copy t={t - T.jobs} portrait={portrait} kicker="Pay, up front"
           head={<>The pay is<br />on the card.</>}
-          sub={<>Every role carries a real range, and the top can't be more than three times the bottom.</>}
-        />
+          sub={<>A real range on every role, and the top can't be more than three times the bottom.</>} />
       )}
       {t >= T.feed && t < T.import && (
-        <Copy
-          t={t - T.feed}
-          portrait={portrait}
-          kicker="The feed"
+        <Copy t={t - T.feed} portrait={portrait} kicker="The feed"
           head={<>Work, not<br />thought leadership.</>}
-          sub={<>Ask for help. Offer what you do. Hire someone good. Launch the thing. And the wins too.</>}
-        />
+          sub={<>Ask for help. Offer a skill. Hire someone good. Launch the thing. Share the win.</>} />
       )}
       {t >= T.import && t < T.cta && (
-        <Copy
-          t={t - T.import}
-          portrait={portrait}
-          kicker="Moving over"
+        <Copy t={t - T.import} portrait={portrait} kicker="Moving over"
           head={<>Bring your profile.<br />Keep your connections.</>}
-          sub={<>Your export is read in the browser. Connections are counted, never copied.</>}
-        />
+          sub={<>One file, read in your browser. Connections counted, never copied.</>} />
       )}
-
-      {/* full bleed scenes */}
-      {t >= T.meet && t < T.who && <Meet t={t - T.meet} portrait={portrait} />}
-      {t >= T.who && t < T.signup && <Who t={t - T.who} portrait={portrait} />}
       {t >= T.cta && <CTA t={t - T.cta} portrait={portrait} />}
 
-      {/* persistent brand */}
-      {t >= T.meet && t < T.cta && (
-        <div style={{ position: 'absolute', left: portrait ? 72 : 96, top: portrait ? 66 : 58, opacity: ease(t, T.meet, 0.4) }}>
-          <Wordmark h={portrait ? 30 : 30} />
+      {t >= T.old && t < T.cta && (
+        <div style={{ position: 'absolute', left: portrait ? 72 : 96, top: portrait ? 66 : 58, opacity: ease(t, T.old, 0.4) }}>
+          <Wordmark h={30} />
         </div>
       )}
 
-      {/* captions */}
       {portrait && <Captions t={t} />}
 
-      {/* demo tag + progress */}
       <div style={{ position: 'absolute', left: portrait ? 0 : 96, right: portrait ? 0 : undefined, bottom: portrait ? 44 : 38, display: 'flex', justifyContent: portrait ? 'center' : 'flex-start' }}>
         <DemoTag />
       </div>
       <div style={{ position: 'absolute', left: 0, bottom: 0, height: 4, width: `${(t / TOTAL) * 100}%`, background: C.clay }} />
 
-      {/* texture + vignette */}
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(130% 110% at 50% 38%, rgba(20,19,16,0) 55%, rgba(20,19,16,0.07) 100%)', pointerEvents: 'none' }} />
       <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.028, pointerEvents: 'none' }}>
         <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" /></filter>
         <rect width="100%" height="100%" filter="url(#grain)" />
       </svg>
 
-      {/* cut flash */}
       {flash > 0 && <div style={{ position: 'absolute', inset: 0, background: cold ? '#fff' : C.paper, opacity: flash }} />}
     </AbsoluteFill>
   );

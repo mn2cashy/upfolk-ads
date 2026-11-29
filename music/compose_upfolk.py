@@ -4,7 +4,7 @@ Writes public/audio.wav (44.1 kHz stereo). Run: py -3.13 music/compose_upfolk.py
 import json, numpy as np, soundfile as sf
 
 SR = 44100
-TOTAL = 61.0
+TOTAL = 59.0
 rng = np.random.default_rng(29)
 
 
@@ -110,18 +110,19 @@ def gate(t, levels):
     return lv
 
 
-CUTS = [7.3, 9.9, 13.6, 23.6, 32.6, 42.6, 52.4]
-LEVELS = [(0, 1), (7.3, 3), (13.6, 2), (23.6, 3), (32.6, 3), (42.6, 2), (52.4, 3)]
+CUTS = [11.4, 18.0, 26.3, 32.3, 41.5, 50.0]
+LEVELS = [(0, 2), (11.4, 1), (18.0, 3), (26.3, 3), (32.3, 3), (41.5, 2), (50.0, 3)]
 
 N = int(TOTAL * SR)
 music = np.zeros((2, N))
 bpm = 104
 beat = 60.0 / bpm
 
-# the cold, low pulse in the "other place"
-n = int(7.3 * SR); tt = np.arange(n) / SR
+# the cold, low pulse in the "other place" (11.4 - 18 s)
+a, b = 11.4, 18.0
+n = int((b - a) * SR); tt = np.arange(n) / SR
 cold = (np.sin(2 * np.pi * 55 * tt) + 0.5 * np.sin(2 * np.pi * 82.4 * tt)) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.7 * tt)) * 0.28
-music[:, :n] += cold
+put(music, np.stack([cold] * 2), a)
 
 # groove
 for b in range(int(TOTAL / beat) + 4):
@@ -145,34 +146,36 @@ for b in range(int(TOTAL / beat) + 4):
     elif lv == 1 and bib == 0:
         p = pad([ch[0] / 2, ch[2] / 2], beat * 4, 0.4); put(music, np.stack([p, p]), t)
 
-# riser into the smash, then hits on every cut
-a, b = 5.6, 7.3
+# riser into the reveal, then hits on every cut
+a, b = 15.8, 18.0
 n = int((b - a) * SR); tt = np.arange(n) / SR
 x = lp(rng.standard_normal(n), 6000) - lp(rng.standard_normal(n), 400)
 x = x * (tt / (b - a)) ** 2.2 * 1.4
 s = np.sin(2 * np.pi * np.cumsum(220 * 2 ** (tt / (b - a) * 3)) / SR) * (tt / (b - a)) ** 2 * 0.45
 put(music, np.stack([x + s] * 2), a)
-put(music, np.stack([boom(1.15)] * 2), 7.3)
-put(music, np.stack([whoosh(0.9, 0.65, False)] * 2), 7.3)
+put(music, np.stack([boom(1.15)] * 2), 18.0)
+put(music, np.stack([whoosh(0.9, 0.65, False)] * 2), 18.0)
 for c in CUTS[1:]:
     put(music, np.stack([kick(0.85)] * 2), c)
     put(music, np.stack([whoosh(0.35, 0.42)] * 2), c - 0.12)
 # resolve at the end card
-put(music, np.stack([boom(0.8)] * 2), 52.4)
-p = pad([261.63, 329.63, 392.0, 523.25], 8.0, 0.7); put(music, np.stack([p, p]), 52.4)
+put(music, np.stack([boom(0.8)] * 2), 50.0)
+p = pad([261.63, 329.63, 392.0, 523.25], 9.0, 0.7); put(music, np.stack([p, p]), 50.0)
 
 # sfx pinned to the voice/UI moments
 SFX = [
-    ('ding', 1.56), ('ding', 3.7), ('ding', 5.58),           # hook words
-    ('ding', 8.66),                                           # wordmark slam
-    ('pop', 10.62), ('pop', 11.26), ('pop', 12.02),           # who cards
-    ('tick', 14.68), ('ding', 17.26), ('pop', 18.42),         # email, code, character
-    ('ding', 21.4), ('pop', 22.86),                           # you're in
-    ('pop', 25.02), ('ding', 27.18), ('pop', 30.5),           # pay, range
-    ('pop', 35.46), ('pop', 36.42), ('pop', 37.7),            # ask, offer, hire
-    ('pop', 38.84), ('ding', 40.58), ('swish', 41.94),        # launch, win, no TL
-    ('swish', 45.66), ('tick', 48.42), ('ding', 49.48),       # zip, browser, connections
-    ('ding', 52.7), ('swish', 53.18), ('pop', 57.22),         # end card
+    ('ding', 1.9), ('tick', 4.6), ('pop', 5.2),              # hi, workshop, Bristol
+    ('ding', 6.6), ('pop', 8.2), ('pop', 9.2),               # this is Upfolk, makers
+    ('ding', 10.4), ('pop', 11.1),                           # small businesses
+    ('tick', 12.6), ('tick', 13.7), ('swish', 15.5),         # job titles, humblebrags
+    ('ding', 18.6), ('tick', 20.6), ('ding', 21.5),          # built, email, six digits
+    ('pop', 22.7), ('ding', 25.5),                           # character, done
+    ('pop', 27.8), ('ding', 29.2), ('pop', 31.4),            # pay, range, bottom
+    ('swish', 33.3), ('pop', 35.5), ('pop', 36.8),           # work, ask, offer
+    ('pop', 37.9), ('pop', 39.5), ('ding', 40.7),            # hire, launch, win
+    ('swish', 42.4), ('tick', 45.3), ('ding', 46.3),         # import, file, browser
+    ('pop', 47.8), ('ding', 49.3),                           # counted, never taken
+    ('ding', 50.7), ('swish', 52.2), ('pop', 54.8),          # end card
 ]
 sfx = np.zeros((2, N))
 for kind, t in SFX:
