@@ -1,30 +1,28 @@
-UPFOLK AD — VO TRANSCRIPT / CAPTIONS
-Voice: ElevenLabs Liam (eleven_multilingual_v2). Demo data shown on screen.
+UPFOLK AD V2 — VO TRANSCRIPT / CAPTIONS
+Character-led cut. Voice: ElevenLabs Liam. Demo data shown on screen.
 Word timings: faster-whisper small.en, pinned to the assembled voice track.
 
-[0.50 - 7.58]
-Your network was built for corporations. For job titles, for humblebrags, for people who reply blessed. Yours shouldn't be.
+[0.50 - 11.09]
+Hi, I'm Ada. I make furniture in a two-person workshop in Bristol. This is Upfolk. A network for people who actually make things, and the small businesses worth finding.
 
-[8.58 - 9.38]
-Meet Upfolk.
+[12.09 - 17.51]
+Most networks want your job title and your humblebrags. Nobody there knows what you can do.
 
-[10.18 - 12.83]
-Built for founders, freelancers, and small teams.
+[18.51 - 25.89]
+So we built one that does. Email, six digits, no password. Pick a character. One line about what you do. Done.
 
-[14.03 - 23.17]
-Sign in with your email. No password, just a six-digit code. Pick a character, add one line about what you do, and you're in. That's the whole sign-up.
+[26.89 - 31.77]
+Every job shows the pay up front. A real range, and the top can't be more than three times the bottom.
 
-[24.17 - 32.08]
-Jobs show the pay before you apply. A real range on every role, with the top at most three times the bottom. Not competitive. Not a mystery.
+[32.77 - 41.01]
+The feed is work, not thought leadership. Ask for help. Offer a skill. Hire someone good. Launch the thing. Share the win.
 
-[33.08 - 42.56]
-A feed with actual work in it. Ask for help. Offer what you do. Hire someone good. Launch the thing. And yes, the wins too. No thought leadership.
+[42.01 - 49.52]
+Already somewhere else? Bring your profile in one file, read in your browser. We count your connections. We never take them.
 
-[43.56 - 51.55]
-Already somewhere else? Bring your profile over in one file. It's read in your browser, and we never take your connections. They stay yours.
-
-[52.75 - 59.25]
+[50.52 - 56.95]
 Upfolk. Good people and small businesses find each other. Join the early testers at upfolk dot app.
 
 ON-SCREEN TEXT (portrait burned-in captions follow the word timings above):
-upfolk.app   /   Join the early testers   /   Demo data shown
+Hi. I'm Ada.  /  I make furniture in Bristol.  /  A network for people who actually make things.
+good people and small businesses  /  Join the early testers  /  upfolk.app  /  Demo data shown
